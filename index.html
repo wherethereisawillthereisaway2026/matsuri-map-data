@@ -1048,6 +1048,10 @@ function initMap() {
       var latlng = {lat:pos.coords.latitude, lng:pos.coords.longitude};
       map.setCenter(latlng);
       map.setZoom(15);
+      // 下のメニューに隠れていない部分の真ん中に現在地が来るよう、地図をずらす
+      var menuRect = document.querySelector('.menu-wrap').getBoundingClientRect();
+      var mapRect = map.getDiv().getBoundingClientRect();
+      if (menuRect.height && menuRect.width >= mapRect.width) map.panBy(0, Math.max(0, mapRect.bottom - menuRect.top) / 2);
       if (currentLocMarker) currentLocMarker.setMap(null);
       currentLocMarker = new google.maps.Marker({
         position: latlng,
